@@ -1,4 +1,3 @@
-# soc-analyst-portfolio
 # Sergio Padilla — Portfolio SOC / Blue Team
 
 Estudiante de ciberseguridad en formación autodidacta desde octubre de 2026, enfocado en Blue Team y en conseguir mi primer puesto como **SOC Analyst Junior (L1) en remoto**.
