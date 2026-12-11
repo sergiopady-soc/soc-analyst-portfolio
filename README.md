@@ -51,9 +51,18 @@ Escenario SOC de TryHackMe con 5 alertas: 4 de correo entrante con enlace extern
 - **Unified Kill Chain** — fases de un ataque y mitigación del riesgo sobre activos IT.
 - **MITRE** — recursos de MITRE para la comunidad de ciberseguridad.
 - **Summit** — ejercicio práctico persiguiendo a un adversario simulado por la Pyramid of Pain.
+- 
+### Phishing y evasión
+- **Eviction** — cómo un atacante intenta quedarse en la red sin ser detectado, borrando huellas y mezclándose con la actividad legítima.
+- **Phishing Analysis Fundamentals** — análisis de un correo de suplantación: remitente real frente a nombre visible, cabeceras, IP de origen y enlaces.
+
 
 ## En curso / próximos pasos
 
+- Completar el path Blue Team Level 1
+- Añadir más casos prácticos documentados: alerta, evidencias revisadas, veredicto y siguiente paso
+- Practicar triaje con escenarios SOC y mejorar la calidad de los informes
+- Phishing Emails in Action y Phishing Analysis Tools
 - Completar el path Blue Team Level 1
 - Añadir más casos prácticos documentados: alerta, evidencias revisadas, veredicto y siguiente paso
 - Practicar triaje con escenarios SOC y mejorar la calidad de los informes
