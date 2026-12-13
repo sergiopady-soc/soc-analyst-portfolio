@@ -55,7 +55,8 @@ Escenario SOC de TryHackMe con 5 alertas: 4 de correo entrante con enlace extern
 ### Phishing y evasión
 - **Eviction** — cómo un atacante intenta quedarse en la red sin ser detectado, borrando huellas y mezclándose con la actividad legítima.
 - **Phishing Analysis Fundamentals** — análisis de un correo de suplantación: remitente real frente a nombre visible, cabeceras, IP de origen y enlaces.
-
+- **Phishing Emails in Action** — indicadores en correos reales: destino real de los hipervínculos frente al texto visible, píxeles de seguimiento y defang de dominios maliciosos.
+- **Phishing Analysis Tools** — herramientas para investigar correos sospechosos de forma segura.
 
 ## En curso / próximos pasos
 
