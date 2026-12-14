@@ -14,7 +14,7 @@ Actualmente estoy completando el path **Blue Team Level 1 de TryHackMe**. Este p
 - **First Step into SOC**
 - **Defensive Toolsmith**
 - **7 Day Streak** y **3 Day Streak**
-- 
+
 ## Habilidades en desarrollo
 
 - Triaje y reporting de alertas SOC L1
