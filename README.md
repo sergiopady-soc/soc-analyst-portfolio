@@ -4,6 +4,17 @@ Estudiante de ciberseguridad en formación autodidacta desde octubre de 2026, en
 
 Actualmente estoy completando el path **Blue Team Level 1 de TryHackMe**. Este portfolio recoge los labs completados, qué he aprendido en cada bloque y cómo lo aplicaría en el triaje de alertas de un SOC.
 
+### Insignias de TryHackMe
+- **Phish Hunter** — serie de Phishing Analysis completada
+- **100% true positive rate** — escenario de phishing con 100% de verdaderos positivos
+- **First alert closed** — primera alerta cerrada
+- **First scenario completed** — primer escenario completado
+- **Skilled Navigator** — room Eviction
+- **SOC Apprentice** — inicio en el path SOC
+- **First Step into SOC**
+- **Defensive Toolsmith**
+- **7 Day Streak** y **3 Day Streak**
+- 
 ## Habilidades en desarrollo
 
 - Triaje y reporting de alertas SOC L1
@@ -57,6 +68,10 @@ Escenario SOC de TryHackMe con 5 alertas: 4 de correo entrante con enlace extern
 - **Phishing Analysis Fundamentals** — análisis de un correo de suplantación: remitente real frente a nombre visible, cabeceras, IP de origen y enlaces.
 - **Phishing Emails in Action** — indicadores en correos reales: destino real de los hipervínculos frente al texto visible, píxeles de seguimiento y defang de dominios maliciosos.
 - **Phishing Analysis Tools** — herramientas para investigar correos sospechosos de forma segura.
+- **Eviction** — respuesta a incidentes y contención, con racha de 10 días en TryHackMe.
+- **Phishing Analysis Tools** — herramientas para investigar correos sospechosos de forma segura, incluyendo ANY.RUN.
+- **Phishing Prevention** — análisis SMTP en Wireshark con `traffic.pcap`: códigos de respuesta SMTP, bloqueos por spam y localización de adjuntos.
+- **The Greenholt Phish** — análisis completo de un correo de phishing con suplantación de dominio, SPF fail y DMARC en cuarentena. Ver caso práctico abajo.
 
 ## En curso / próximos pasos
 
@@ -68,12 +83,13 @@ Escenario SOC de TryHackMe con 5 alertas: 4 de correo entrante con enlace extern
 - Añadir más casos prácticos documentados: alerta, evidencias revisadas, veredicto y siguiente paso
 - Practicar triaje con escenarios SOC y mejorar la calidad de los informes
 
-## Plantilla de caso práctico
+## Casos prácticos
 
-### [Nombre del caso]
-- **Alerta / escenario:**
-- **Evidencias revisadas:**
-- **Análisis:**
-- **Veredicto:** verdadero positivo / falso positivo / benigno
-- **Acción tomada o recomendada:**
-- **Qué aprendí:**
+## Caso práctico: The Greenholt Phish
+
+- **Alerta / escenario:** un supuesto cliente, Mr. James Jackson, envía una transferencia con referencia 09674321 y un adjunto `SWT_#09674321____PDF__.CAB`.
+- **Evidencias revisadas:** cabeceras `Received:`, `From: info@mutawamarine.com`, `Reply-To: info.mutawamarine@mail.com`, IP de origen `192.119.71.157`, registro SPF y registro DMARC.
+- **Análisis:** la IP de origen no estaba en `X-Originating-IP`, estaba tapada. Leyendo los `Received:` de abajo hacia arriba, e ignorando la IP privada `10.197.41.148`, la IP pública real era `192.119.71.157`, de HostPapa. El SPF de `mutawamarine.com` es `v=spf1 include:spf.protection.outlook.com -all`, solo autoriza a Outlook, por eso dio `fail`. Su DMARC es `v=DMARC1; p=quarantine; fo=1`.
+- **Veredicto:** verdadero positivo — phishing por suplantación de dominio.
+- **Acción tomada o recomendada:** bloquear la IP y el adjunto, documentar el SPF fail como indicador y escalar como suplantación.
+- **Qué aprendí:** a buscar la IP de origen en los `Received:`, a comprobar SPF y DMARC en el DNS y a no fiarme del `From:` ni del `Reply-To:`.
