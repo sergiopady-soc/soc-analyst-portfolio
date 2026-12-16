@@ -87,6 +87,37 @@ Escenario SOC de TryHackMe con 5 alertas: 4 de correo entrante con enlace extern
 
 ## Casos prácticos
 
+## Caso Practico: Phishing Unfolding — Simulador SOC
+
+Escenario: Turno como SOC Analyst L1 en TryHatMe, una tienda de sombreros online. La víctima es Michael Ascot, director general, en el equipo win-3450.
+
+Resultado: 24 alertas cerradas, 100% true positive rate y 100% false positive rate. Tiempo medio de resolución: 1 minuto.
+
+Evidencias:
+
+- Alerta 1005: correo de phishing de john@hatmakereurope.xyz a michael.ascot@tryhatme.com, asunto "FINAL NOTICE: Overdue Payment - Account Suspension Imminent", con el adjunto ImportantInvoice-Febrary.zip.
+- Alerta 1020: PowerShell ejecuta PowerView.ps1 en win-3450.
+- Alerta 1022: PowerShell (PID 3728) lanza net.exe y conecta la carpeta de finanzas \FILESRV-01\SSF-FinancialRecords como unidad Z:.
+- Alerta 1023: Robocopy copia los archivos de finanzas a C:\Users\michael.ascot\downloads\exfiltration.
+- Alerta 1024: net.exe desconecta la unidad Z: con net use Z: /delete, para borrar las huellas.
+- Alertas 1025 a 1034: nslookup.exe, lanzado por PowerShell, envía trozos de datos codificados en consultas DNS al dominio haz4rdw4re.io.
+- Archivos robados: ClientPortfolioSummary[.]xlsx e InvestorPresentation2023[.]pptx.
+
+Análisis:
+El correo de phishing era solo el inicio. Al abrir el adjunto, PowerShell tomó el control del equipo del director. Desde ahí, el atacante accedió a la carpeta de finanzas, copió los documentos a una carpeta local y los sacó fuera por DNS, en trocitos escondidos en las consultas. Para decidir en cada alerta usé tres preguntas: quién lanza el proceso, dónde está y qué dice el comando. Así distinguí los procesos normales de Windows, como TrustedInstaller.exe o taskhostw.exe, de los del ataque, que siempre venían de PowerShell en Descargas.
+
+Veredicto: True Positive. Incidente confirmado de robo de datos.
+
+Acción: Escalado a L2. Aislar win-3450, bloquear haz4rdw4re.io, revocar el acceso de michael.ascot a la carpeta de finanzas y cambiar sus credenciales.
+
+Flag: THM{1497321f4f6f059a52dfb124fb16566e}
+
+Qué aprendí:
+
+- A clasificar alertas de proceso con las tres preguntas, sin memorizar cada proceso de Windows.
+- A seguir una cadena de ataque completa, del correo al robo de datos.
+- A escribir informes de incidente como un L1, con afectados, motivo, escalado y acciones recomendadas.
+
 ## Caso práctico: The Greenholt Phish
 
 - **Alerta / escenario:** un supuesto cliente, Mr. James Jackson, envía una transferencia con referencia 09674321 y un adjunto `SWT_#09674321____PDF__.CAB`.
@@ -102,11 +133,11 @@ Escenario SOC de TryHackMe con 5 alertas: 4 de correo entrante con enlace extern
 - **Evidencias revisadas:**
   - Remitente del atacante: `Accounts.Payable@groupmarketingonline.icu`
   - Redirección de phishing de Zoe Duncan: `hxxp[://]kennaroads[.]buzz/data/Update365/office365/40e7baa2f826a57fcf04e5202526f8bd/?email=zoe[.]duncan@swiftspend[.]finance&error`
-  - Kit de phishing: `Update365.zip`, SHA256 `ba3c15267393419eb08c7b2652b8b6b39b406ef300ae8a18fee4d16b19ac9686`, primera vez visto en VirusTotal el 2020-04-08 21:55:50 UTC
+  - Kit de phishing: `Update365[.]zip`, SHA256 `ba3c15267393419eb08c7b2652b8b6b39b406ef300ae8a18fee4d16b19ac9686`, primera vez visto en VirusTotal el 2020-04-08 21:55:50 UTC
   - Correo que envió su contraseña dos veces: `michael.ascot@swiftspend.finance`
   - Correo del atacante para recoger las contraseñas robadas: `m3npat@yandex.com`
   - Otra dirección del atacante en el kit: `jamestanner2299@gmail.com`
 - **Análisis:** abrí los correos en Thunderbird dentro de la máquina de TryHackMe, seguí la redirección en el adjunto HTML, descargué el kit de phishing, saqué su hash SHA256 y lo comprobé en VirusTotal, y revisé los logs y la configuración del kit para ver a quién le robaron la contraseña y a dónde la enviaba el atacante. La flag estaba escondida en `flag.txt`, en Base64 y al revés: al descodificarla en CyberChef con From Base64 y Reverse se obtiene `THM{pL4y_w1Th_tH3_URL}`.
 - **Veredicto:** verdadero positivo
-- **Acción tomada o recomendada:** bloquear el dominio `kennaroads.buzz` y el remitente `Accounts.Payable@groupmarketingonline.icu`, resetear las contraseñas de los empleados afectados, sobre todo la de Michael Ascot, y avisar a todos los empleados de la campaña de phishing.
+- **Acción tomada o recomendada:** bloquear el dominio `kennaroads[.]buzz` y el remitente `Accounts.Payable@groupmarketingonline.icu`, resetear las contraseñas de los empleados afectados, sobre todo la de Michael Ascot, y avisar a todos los empleados de la campaña de phishing.
 - **Qué aprendí:** a seguir un kit de phishing completo desde el correo hasta la recogida de credenciales, a usar el hash SHA256 en VirusTotal para ver cuándo se vio un archivo por primera vez, y a reconocer un texto en Base64 por su forma y por el `=` del final.
