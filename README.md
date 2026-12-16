@@ -95,7 +95,7 @@ Resultado: 24 alertas cerradas, 100% true positive rate y 100% false positive ra
 
 Evidencias:
 
-- Alerta 1005: correo de phishing de john@hatmakereurope.xyz a michael.ascot@tryhatme.com, asunto "FINAL NOTICE: Overdue Payment - Account Suspension Imminent", con el adjunto ImportantInvoice-Febrary.zip.
+- Alerta 1005: correo de phishing de john@hatmakereurope[.]xyz a michael[.]ascot@tryhatme.com, asunto "FINAL NOTICE: Overdue Payment - Account Suspension Imminent", con el adjunto ImportantInvoice-Febrary[.]zip.
 - Alerta 1020: PowerShell ejecuta PowerView.ps1 en win-3450.
 - Alerta 1022: PowerShell (PID 3728) lanza net.exe y conecta la carpeta de finanzas \FILESRV-01\SSF-FinancialRecords como unidad Z:.
 - Alerta 1023: Robocopy copia los archivos de finanzas a C:\Users\michael.ascot\downloads\exfiltration.
